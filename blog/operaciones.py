@@ -2,7 +2,7 @@ def listar_posts(lista):
     print("Posts disponibles:")
     for post in lista:
         try:
-            print(f"ID: {post['id']}| Título: {post['titulo']}| Nombre del autor: {post['autor']['nombre']}")
+            print(f"ID: {post['id']}| Título: {post['titulo']}| Nombre del autor: {post['autor']['nombre']} | Estado: {post['estado']}")
         except (KeyError, TypeError):
             print("El post tiene datos incorrectos o incompletos")
 
@@ -14,7 +14,7 @@ def buscar_por_titulo(lista, termino):
     for post in lista:
         try:
             if termino in post["titulo"].lower():
-                print(f"ID: {post['id']}| Título: {post['titulo']}| Nombre del autor: {post['autor']['nombre']}")
+                print(f"ID: {post['id']}| Título: {post['titulo']}| Nombre del autor: {post['autor']['nombre']} | Estado: {post['estado']}")
                 encontrado = True
         except (KeyError, TypeError,AttributeError):
             continue
@@ -32,7 +32,7 @@ def filtrar_por_tag(lista, tag):
                 continue
             for busqueda in post["tags"]:
                 if tag == busqueda.lower():
-                    print(f"ID: {post['id']}| Título: {post['titulo']}| Nombre del autor: {post['autor']['nombre']}")
+                    print(f"ID: {post['id']}| Título: {post['titulo']}| Nombre del autor: {post['autor']['nombre']} | Estado: {post['estado']}")
                     encontrado = True
                     break
         except (KeyError, TypeError, AttributeError):
