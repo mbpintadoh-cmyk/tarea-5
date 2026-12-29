@@ -1,43 +1,60 @@
-perfil_autor = {
-    "nombre": "Maria",
-    "bio": "Desarrolladora web y creadora de contenido sobre programación",
-    "especialidad": "Python y Django",
-    "redes_sociales": ["@maria_python","@maria_django" ]
-}
+import json
+from blog.modelos import Autor, Post
 
-#Tupla de estados
-estados_post= ("borrador", "publicado", "archivado")
+def cargar_posts():
+    posts = []
 
-#Set de etiquetas del blog
-etiquetas_blog= {"Python", "Django", "Web", "Backend", "Python" }
+    try:
+        with open("posts.json", "r", encoding="utf-8") as archivo:
+            datos = json.load(archivo)
 
-#Tupla con todas las claves que debe tener un post
-claves=("id", "titulo", "contenido", "autor", "tags", "estado")
+        if not isinstance(datos, list):
+            print("El archivo debe contener una lista")
+            return posts
 
-#Lista de publicaciones del blog
-posts = [
-    {
-        "id": 1,
-        "titulo": "Primeros pasos con Python",
-        "contenido": "En este post veremos como empezar a programar con Python",
-        "autor": perfil_autor,
-        "tags": ["Python", "Principiantes"],
-        "estado": "pendiente"  #aqui se encuentra el error
-    },
-    {
-        "id": 2,
-        "titulo": "Qué es Django",
-        "contenido": "Django es un framework web creado en Python",
-        "autor": perfil_autor,
-        "tags": ["Python", "Django", "Web"],
-        "estado": "borrador"
-    },
-    {
-        "id": 3,
-        "titulo": "Organizando datos con listas",
-        "contenido": "Las listas permiten guardar varios elementos en una sola variable",
-        "autor": perfil_autor,
-        "tags": ["Python", "listas"],
-        "estado": "archivado"
-    }
-]
+        for dato in datos:
+            try:
+                autor = Autor(
+                    dato["autor"]["nombre"],
+                    dato["autor"]["bio"],
+                    dato["autor"]["especialidad"],
+                    dato["autor"]["redes_sociales"]
+                )
+
+                post = Post(
+                    dato["id"],
+                    dato["titulo"],
+                    dato["contenido"],
+                    autor,
+                    dato["tags"],
+                    dato["estado"]
+                )
+
+                posts.append(post)
+
+            except (KeyError, TypeError):
+                print("Post con datos incorrectos o incompletos")
+
+    except FileNotFoundError:
+        print("El archivo no existe")
+
+    return posts
+
+
+def guardar_posts(posts):
+    datos = []
+
+    try:
+        for post in posts:
+            datos.append(post.to_dict())
+
+        with open("posts.json", "w", encoding="utf-8") as archivo:
+            json.dump(datos, archivo, indent=4, ensure_ascii=False)
+
+        return True
+
+    except (TypeError, AttributeError, ValueError):
+        print("No se pudieron guardar los posts")
+        return False
+
+
