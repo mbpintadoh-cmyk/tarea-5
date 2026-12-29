@@ -1,41 +1,37 @@
-def listar_posts(lista):
-    print("Posts disponibles:")
-    for post in lista:
-        try:
-            print(f"ID: {post['id']}| Título: {post['titulo']}| Nombre del autor: {post['autor']['nombre']} | Estado: {post['estado']}")
-        except (KeyError, TypeError):
-            print("El post tiene datos incorrectos o incompletos")
+from blog.modelos import Autor, Post
 
-def buscar_por_titulo(lista, termino):
-    if not termino.strip():
-        print("Búsqueda vacía")
-        return
-    encontrado = False
-    for post in lista:
-        try:
-            if termino in post["titulo"].lower():
-                print(f"ID: {post['id']}| Título: {post['titulo']}| Nombre del autor: {post['autor']['nombre']} | Estado: {post['estado']}")
-                encontrado = True
-        except (KeyError, TypeError,AttributeError):
-            continue
-    if encontrado== False:
-        print("No se encontraron publicaciones")
+def mostrar_posts(lista):
 
-def filtrar_por_tag(lista, tag):
-    if not tag.strip():
-        print("Tag vacío")
+    if not lista:
+        print("No se encontraron publicaciones")
         return
-    encontrado = False
+
     for post in lista:
         try:
-            if not isinstance(post["tags"], list):
-                continue
-            for busqueda in post["tags"]:
-                if tag == busqueda.lower():
-                    print(f"ID: {post['id']}| Título: {post['titulo']}| Nombre del autor: {post['autor']['nombre']} | Estado: {post['estado']}")
-                    encontrado = True
-                    break
-        except (KeyError, TypeError, AttributeError):
-            continue
-    if encontrado == False:
-        print("No se encontraron publicaciones")
+            print(f"ID: {post.id} | Título: {post.titulo} | Autor: {post.autor.nombre} | Estado: {post.estado}")
+
+        except (TypeError, AttributeError):
+            print("El post tiene datos incorrectos")
+
+def crear_post(blog):
+    nuevo_id = 1
+
+    for post in blog.obtener_posts():
+        if isinstance(post.id, int):
+            if post.id >= nuevo_id:
+                nuevo_id = post.id + 1
+
+    titulo = input("Título: ")
+    contenido = input("Contenido: ")
+    nombre = input("Nombre del autor: ")
+    bio = input("Biografía: ")
+    especialidad = input("Especialidad: ")
+    redes_sociales = input("Redes sociales (separado por comas): ").split(",")
+    tags = input("Etiquetas: (separadas por comas) ").split(",")
+    estado = input("Estado (borrador, publicado, archivado): ").lower().strip()
+
+    autor = Autor(nombre, bio, especialidad, redes_sociales)
+
+    post = Post(nuevo_id, titulo, contenido, autor, tags, estado)
+
+    return post
