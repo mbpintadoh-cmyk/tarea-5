@@ -35,8 +35,8 @@ def cargar_posts():
             except (KeyError, TypeError):
                 print("Post con datos incorrectos o incompletos")
 
-    except FileNotFoundError:
-        print("El archivo no existe")
+            except FileNotFoundError:
+                print("El archivo no existe")
 
     return posts
 
